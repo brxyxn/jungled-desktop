@@ -5,10 +5,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Project
 
 Jungled is a plant-tracking desktop app that helps users take care of their plants (watering
-schedules, plant health, and care reminders). It's a Wails v2 desktop app: Go backend (`main.go`,
-`app.go`) + React 19 / TypeScript / Vite frontend in `frontend/`. Currently unmodified template
-scaffolding (the `Greet` method in `app.go` and its usage in `frontend/src/App.tsx` are template
-samples, not real functionality).
+schedules, plant health, and care reminders). It's a Wails v2 desktop app: Go backend (flat
+`package main`: `app.go` bound methods, `store.go` JSON file store, `perenual.go` Perenual API
+client, `offline.go` + `data/houseplants.json` embedded fallback catalog, `assets_handler.go`
+photo-serving handler) + React 19 / TypeScript / Vite frontend in `frontend/` (no router/state
+libs; pages in `src/pages/`, due-date math in `src/lib/watering.ts`). User data lives in
+`os.UserConfigDir()/Jungled` (override with `JUNGLED_DATA_DIR`); plant photos are served at
+`/photos/<file>` via a custom asset-server handler (a vite middleware in
+`frontend/vite.config.ts` 404s `/photos/*` so this also works under `wails dev`).
 
 ## Commands
 
