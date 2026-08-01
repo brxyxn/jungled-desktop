@@ -6,8 +6,10 @@ import { useToast } from '../components/Toast';
 import { todayISO } from '../lib/dates';
 import { displayName, isDueOn } from '../lib/watering';
 import { plantImageSrc } from '../lib/photos';
+import { sunlightCategory, sunlightLabel } from '../lib/sunlight';
 import DueBadge from '../components/DueBadge';
 import Leaf from '../components/Leaf';
+import SunlightIcon from '../components/SunlightIcon';
 import AddPlantModal from './AddPlantModal';
 import PlantDetailPanel from './PlantDetailPanel';
 
@@ -66,6 +68,7 @@ export default function PlantsPage() {
         {plants.map((plant) => {
           const src = plantImageSrc(plant);
           const due = isDueOn(plant, today);
+          const sun = sunlightCategory(plant.sunlight);
           return (
             <article
               key={plant.id}
@@ -77,6 +80,16 @@ export default function PlantsPage() {
             >
               <div className="plant-card-img">
                 {src ? <img src={src} alt={displayName(plant)} loading="lazy" /> : <Leaf size={44} />}
+                {sun && (
+                  <span
+                    className="sun-badge"
+                    role="img"
+                    title={sunlightLabel(sun)}
+                    aria-label={sunlightLabel(sun)}
+                  >
+                    <SunlightIcon category={sun} />
+                  </span>
+                )}
               </div>
               <div className="plant-card-body">
                 <h3>{displayName(plant)}</h3>
