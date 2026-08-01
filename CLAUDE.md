@@ -4,7 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-A Wails v2 desktop app: Go backend (`main.go`, `app.go`) + React 19 / TypeScript / Vite frontend in `frontend/`. Currently unmodified template scaffolding (the `Greet` method in `app.go` and its usage in `frontend/src/App.tsx` are template samples, not real functionality).
+Jungled is a plant-tracking desktop app that helps users take care of their plants (watering
+schedules, plant health, and care reminders). It's a Wails v2 desktop app: Go backend (`main.go`,
+`app.go`) + React 19 / TypeScript / Vite frontend in `frontend/`. Currently unmodified template
+scaffolding (the `Greet` method in `app.go` and its usage in `frontend/src/App.tsx` are template
+samples, not real functionality).
 
 ## Commands
 

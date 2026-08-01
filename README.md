@@ -1,11 +1,13 @@
-# README
+# Jungled
 
 ## About
 
-This is the official Wails React-TS template.
+Jungled is a desktop app for tracking and caring for your plants. It helps users keep tabs on
+watering schedules, plant health, and care reminders so their plants thrive.
 
-You can configure the project by editing `wails.json`. More information about the project settings can be found
-here: https://wails.io/docs/reference/project-config
+Built with [Wails](https://wails.io) (Go backend) and React/TypeScript (frontend). You can
+configure the project by editing `wails.json`. More information about the project settings can
+be found here: https://wails.io/docs/reference/project-config
 
 ## Live Development
 
