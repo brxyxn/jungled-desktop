@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "wails-dev",
+      "runtimeExecutable": "/Users/xyx/go/bin/wails",
+      "runtimeArgs": ["dev"],
+      "port": 34115
+    }
+  ]
+}

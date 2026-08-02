@@ -1,7 +1,7 @@
 {
   "$schema": "https://wails.io/schemas/config.v2.json",
-  "name": "jungled-desktop",
-  "outputfilename": "jungled-desktop",
+  "name": "Jungled",
+  "outputfilename": "Jungled",
   "info": {
     "productName": "Jungled",
     "comments": "A desktop app for tracking and taking care of your plants."

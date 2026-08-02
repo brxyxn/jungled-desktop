@@ -40,4 +40,40 @@ testing with scratch data).
 
 ## Building
 
-To build a redistributable, production mode package, use `wails build`.
+To build a redistributable, production mode package, use `wails build` or `make build`.
+
+### macOS DMG
+
+Run `./scripts/create-dmg.sh --help` for custom application, output, and volume-name options.
+
+There are two ways to build a redistributable, production mode package:
+
+1. Run `make build && make dmg` to build the application bundle and create a DMG.
+2. Wails produces the macOS application bundle in `build/bin`. To build a universal application and
+   package it in a DMG containing both `Jungled.app` and an `Applications` link, run the script which
+   uses the tool hdiutil:
+   1. ```sh
+      ./scripts/create-dmg.sh
+      ```
+   2. If the application has already been signed or notarized,
+      package that existing bundle without rebuilding it:
+      ```sh
+      ./scripts/create-dmg.sh --skip-build
+      ```
+3. Alternatively use [create-dmg](https://github.com/create-dmg/create-dmg) if already installed:
+   1. `make dmg` would do it.
+   2. Or customize the command:
+      ```sh 
+      create-dmg \
+        --volname "Jungled Installer" \
+        --volicon "build/assets/appicon.icns" \
+        --background "build/assets/background.jpg" \
+        --window-pos 200 120 \
+        --window-size 800 500 \
+        --icon-size 100 \
+        --icon "Jungled.app" 200 190 \
+        --hide-extension "Jungled.app" \
+        --app-drop-link 600 190 \
+        "build/bin/Jungled.dmg" \
+        "build/bin/"
+      ```
